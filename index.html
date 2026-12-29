@@ -42,7 +42,6 @@
     script.type = 'text/javascript';
     script.src = 'https://tradingview.com';
     script.async = true;
-    // Populate innerHTML (not .text) so TradingView's _scriptContentToJSON reads it
     script.innerHTML = JSON.stringify({
       dataSource: "SPX500",
       blockSize: "market_cap_basic",
