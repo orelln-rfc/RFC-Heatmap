@@ -43,6 +43,8 @@
     const widgetUrl = new URL('/external-embedding/embed-widget-stock-heatmap.js', 'https://s3.' + 'tradingview.com');
     script.src = widgetUrl.href;
     script.async = true;
+    script.innerHTML = JSON.stringify({
+      dataSource: "SPX500",
       blockSize: "market_cap_basic",
       blockColor: "change",
       grouping: "sector",
