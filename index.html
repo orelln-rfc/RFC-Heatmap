@@ -40,17 +40,17 @@
 
     const script = document.createElement('script');
     script.type = 'text/javascript';
-    script.src = 'https://tradingview.com';
+    script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-stock-heatmap.js';
     script.async = true;
     script.text = JSON.stringify({
-      exchanges: [],
       dataSource: "SPX500",
-      grouping: "sector",
       blockSize: "market_cap_basic",
       blockColor: "change",
+      grouping: "sector",
       locale: "en",
       symbolUrl: "",
       colorTheme: isDark ? "dark" : "light",
+      exchanges: [],
       hasTopBar: false,
       isDataSetEnabled: false,
       isZoomEnabled: true,
@@ -64,7 +64,6 @@
 
   renderHeatmap(darkMediaQuery.matches);
 
-  // Re-renders automatically when the OS or browser switches light/dark mode
   if (darkMediaQuery.addEventListener) {
     darkMediaQuery.addEventListener('change', (e) => renderHeatmap(e.matches));
   } else if (darkMediaQuery.addListener) {
